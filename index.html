@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+  <meta name="theme-color" content="#10120f">
+  <title>Zombie Pet Clicker</title>
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="stylesheet" href="style.css">
+  <script src="https://telegram.org/js/telegram-web-app.js"></script>
+</head>
+<body>
+  <div class="app-shell">
+    <header class="topbar">
+      <div class="profile">
+        <div class="avatar">🧟</div>
+        <div><b id="playerName">Хозяин</b><small id="playerLevel">Уровень 1</small></div>
+      </div>
+      <div class="coin-pill">🪙 <span id="coins">0</span></div>
+    </header>
+
+    <main>
+      <section id="petPage" class="page active">
+        <div class="room-scene">
+          <div class="scene-lamp">💡</div>
+          <div class="scene-shelf">▤ ▤ ▤</div>
+          <div class="pet-wrap" id="petTap" role="button" aria-label="Нажми на питомца">
+            <div class="float-text" id="floatText"></div>
+            <div class="pet" id="petArt">
+              <div class="hair"></div>
+              <div class="head">
+                <div class="wrinkle w1"></div><div class="wrinkle w2"></div>
+                <div class="eye eye-left"><i></i></div><div class="eye eye-right"><i></i></div>
+                <div class="nose"><i></i><i></i></div>
+                <div class="mouth"></div>
+              </div>
+              <div class="body">
+                <div class="shirt"></div><div class="tie"></div>
+                <div class="arm arm-left"></div><div class="arm arm-right"></div>
+              </div>
+              <div class="legs"><i></i><i></i></div>
+            </div>
+            <div class="pet-shadow"></div>
+          </div>
+          <div class="pet-caption"><b id="petStage">Малыш-зомби</b><span id="petMood">Смотрит на тебя с подозрением</span></div>
+        </div>
+
+        <div class="stats-row">
+          <div class="stat"><span>🍖</span><b id="hunger">100%</b><small>Сытость</small></div>
+          <div class="stat"><span>☻</span><b id="mood">100%</b><small>Настроение</small></div>
+          <div class="stat"><span>⚡</span><b id="energy">100%</b><small>Энергия</small></div>
+        </div>
+        <div class="xp-block"><div class="xp-label"><span>Опыт питомца</span><b id="xpLabel">0 / 100</b></div><div class="progress"><i id="xpBar"></i></div></div>
+        <button class="main-click" id="clickButton">☝ КЛИК! <small id="clickValue">+1 монета</small></button>
+        <div class="quick-actions">
+          <button class="soft-button" id="feedButton">🍖 Покормить <small>250 🪙</small></button>
+          <button class="soft-button" id="playButton">🎾 Поиграть <small>Восстановить настроение</small></button>
+        </div>
+        <p class="hint">Нажимай на самого зомби или на кнопку — каждый клик приносит монеты.</p>
+      </section>
+
+      <section id="upgradesPage" class="page">
+        <h1>Улучшения</h1><p class="sub">Сделай своего офисного зомби продуктивнее.</p>
+        <div id="upgradeList" class="stack"></div>
+      </section>
+
+      <section id="tasksPage" class="page">
+        <h1>Задания</h1><p class="sub">Небольшие поручения от отдела нежити.</p>
+        <div id="taskList" class="stack"></div>
+      </section>
+
+      <section id="collectionPage" class="page">
+        <h1>Коллекция</h1><p class="sub">Образы, аксессуары и стадии развития.</p>
+        <div class="stage-grid" id="stageGrid"></div>
+        <h2>Костюмы</h2><div class="skin-grid" id="skinGrid"></div>
+      </section>
+
+      <section id="roomPage" class="page">
+        <h1>Кабинет питомца</h1><p class="sub">Его маленький уголок в большом офисе.</p>
+        <div class="room-card"><div class="room-lamp">💡</div><div class="room-chair">🪑</div><div class="room-zombie">🧟</div><div class="room-desk">▰ ▰ ▰</div></div>
+        <div class="card"><b>Рабочее настроение</b><p>Питомец отдыхает между кликами. Не забудь его покормить!</p></div>
+      </section>
+
+      <section id="coopPage" class="page">
+        <h1>Общий питомец</h1><p class="sub">Поделись кодом комнаты с другом, чтобы выращивать зомби вместе.</p>
+        <div class="card"><label for="nickname">Твоё имя</label><input id="nickname" maxlength="18" placeholder="Например, Ник"><label for="roomCode">Код комнаты</label><input id="roomCode" maxlength="12" placeholder="Например, ZOMBIE42"><button class="main-click compact" id="saveRoom">Сохранить настройки</button><p class="hint" id="coopStatus">Пока игра работает локально на этом устройстве. Для синхронизации двух телефонов подключи Supabase по инструкции.</p></div>
+        <div class="card"><b>Как играть вдвоём</b><ol><li>Создайте одну комнату с одинаковым кодом.</li><li>Подключите базу Supabase по файлу <code>supabase/schema.sql</code>.</li><li>Добавьте URL и ключ проекта в <code>config.js</code>.</li></ol></div>
+      </section>
+    </main>
+
+    <nav class="bottom-nav">
+      <button class="nav-item active" data-page="petPage"><span>⌂</span>Питомец</button>
+      <button class="nav-item" data-page="upgradesPage"><span>⚒</span>Улучшения</button>
+      <button class="nav-item" data-page="tasksPage"><span>▤</span>Задания</button>
+      <button class="nav-item" data-page="collectionPage"><span>▦</span>Коллекция</button>
+      <button class="nav-item" data-page="roomPage"><span>▣</span>Домик</button>
+      <button class="nav-item" data-page="coopPage"><span>♧</span>Вдвоём</button>
+    </nav>
+  </div>
+  <div id="toast" class="toast"></div>
+  <script src="config.js"></script>
+  <script type="module" src="app.js"></script>
+</body>
+</html>
